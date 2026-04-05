@@ -9,7 +9,7 @@ A small finance dashboard backend built with NestJS and SQLite. The project supp
 - Record filtering by type, category, and date range
 - Dashboard summary endpoint with totals, net balance, category totals, and recent activity
 - JWT authentication using email-based login for demo purposes
-- SQLite persistence using Prisma and `better-sqlite3`
+- SQLite persistence using Prisma
 
 ## Roles and permissions
 
@@ -23,10 +23,10 @@ A small finance dashboard backend built with NestJS and SQLite. The project supp
 npm install
 ```
 
-By default the project runs with an in-memory SQLite adapter. For persistent local storage, set:
+By default the project runs with a local SQLite file. For custom storage, set:
 
 ```bash
-set DATABASE_URL=./dev.db
+set DATABASE_URL=file:./dev.db
 ```
 
 ## Run
@@ -37,6 +37,11 @@ npm run start:dev
 
 After starting the app, open the Swagger UI at `http://localhost:3000/api`.
 
+## Deployment
+
+When deploying to Vercel or Render:
+1. The `postinstall` and `build` scripts will automatically handle `prisma generate`.
+2. Note that SQLite data will not persist across deployments on Vercel as it is a serverless environment. For persistent storage, consider using a hosted PostgreSQL database and changing the provider in `schema.prisma`.
 ## API endpoints
 
 - `POST /auth/login` — login with `{ "email": "user@example.com" }`
